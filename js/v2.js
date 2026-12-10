@@ -104,7 +104,8 @@
 
     build();
     window.addEventListener('resize', build);
-    requestAnimationFrame(frame);
+    frame(performance.now()); // posiciona todo antes de mostrarlo (evita que aparezcan amontonados)
+    stage.classList.add('is-ready');
   }
 
   // ---------- Carrusel "más proyectos" ----------
